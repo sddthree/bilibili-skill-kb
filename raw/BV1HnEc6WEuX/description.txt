@@ -1,0 +1,4 @@
+我发现好多人根本就不会用 PPT-Master，然后在那说不好用，我作为一个 24k star 项目的作者很伤心，所以专门为你们录了一个视频，五分钟生成一份 PPT。
+github 仓库地址：https://github.com/hugohe3/ppt-master
+atomgit 仓库地址：https://atomgit.com/hugohe3/ppt-master
+PPT制作的资料来源为一篇公众号文章。

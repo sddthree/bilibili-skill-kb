@@ -1,0 +1,299 @@
+# B站技能知识库 - 总索引
+# 自动生成，每次采集完成后更新
+
+collection: 技能包
+total_videos: 25
+last_updated: "2026-06-16"
+
+cards:
+  - id: BV12JEz6qEv7
+    title: "md2video v0.1.5 自我介绍：把一份文稿变成会说话的视频"
+    author: "isomoes"
+    date: "2026-06-11"
+    duration_s: 220
+    one_liner: ""
+    github_links:
+      - https://github.com/isomoes-video/md2video
+    other_links: []
+    card_file: "cards/BV12JEz6qEv7.md"
+    status: pending
+  - id: BV14oJu69EFf
+    title: "自研智能体发布了,只有2M_zf3d_Agent_发布_你可以继续开发你自己的任何功能了"
+    author: "朱峰社区"
+    date: "2026-06-15"
+    duration_s: 184
+    one_liner: ""
+    github_links: []
+    other_links:
+      - https://www.zf3d.com/Products.asp?id=15599
+    card_file: "cards/BV14oJu69EFf.md"
+    status: pending
+  - id: BV15CjP67Eis
+    title: "Windows MCP！AI控制电脑！无需视觉模型！"
+    author: "AI产品狙击手"
+    date: "2026-06-15"
+    duration_s: 96
+    one_liner: ""
+    github_links: []
+    other_links: []
+    card_file: "cards/BV15CjP67Eis.md"
+    status: pending
+  - id: BV15HJg6qE4C
+    title: "我把女朋友做进了桌面里，还顺手开源了一个免费版"
+    author: "增殖的指名者"
+    date: "2026-06-15"
+    duration_s: 97
+    one_liner: ""
+    github_links:
+      - https://github.com/XIAODUOLU/WPartner
+    other_links:
+      - https://pan.baidu.com/s/1-KcU-w_nA_VMfG2Rv-hBDw?pwd=wev6
+    card_file: "cards/BV15HJg6qE4C.md"
+    status: pending
+  - id: BV1ArEi6dEmY
+    title: "我给国际学术会议做了一个 AI 助手，40 天回答了 500+ 个问题"
+    author: "阿呆591"
+    date: "2026-06-11"
+    duration_s: 152
+    one_liner: ""
+    github_links: []
+    other_links:
+      - https://www.cnercrail.com/
+    card_file: "cards/BV1ArEi6dEmY.md"
+    status: pending
+  - id: BV1DfEr6UE32
+    title: "开源免费，本地电脑变成"公网服务器”，他人也能访问！"
+    author: "小宇Boi"
+    date: "2026-06-12"
+    duration_s: 290
+    one_liner: ""
+    github_links: []
+    other_links: []
+    card_file: "cards/BV1DfEr6UE32.md"
+    status: pending
+  - id: BV1EKE16rEgU
+    title: "让Skill自己训练自己！微软新工具爆火，GitHub已破5k星"
+    author: "量子位Daily"
+    date: "2026-06-14"
+    duration_s: 81
+    one_liner: ""
+    github_links: []
+    other_links: []
+    card_file: "cards/BV1EKE16rEgU.md"
+    status: pending
+  - id: BV1EvL86RERB
+    title: "AI用代码写了一首歌，导入FL Studio居然真能听(已开源)"
+    author: "增殖的指名者"
+    date: "2026-05-22"
+    duration_s: 247
+    one_liner: ""
+    github_links:
+      - https://github.com/XIAODUOLU/Midra
+    other_links:
+      - https://github.com/XIAODUOLU/Midra。
+    card_file: "cards/BV1EvL86RERB.md"
+    status: pending
+  - id: BV1HnEc6WEuX
+    title: "PPT-Master 不好用？抱歉，这可能真不是项目问题，越强大的工具越得学习。"
+    author: "hehugo"
+    date: "2026-06-04"
+    duration_s: 835
+    one_liner: ""
+    github_links:
+      - https://github.com/hugohe3/ppt-master
+    other_links:
+      - https://atomgit.com/hugohe3/ppt-master
+    card_file: "cards/BV1HnEc6WEuX.md"
+    status: pending
+  - id: BV1JGJG6pEor
+    title: "狂烧10亿token！竭尽全力给你带来最棒的Agent体验！SonettoHere项目全方位介绍！"
+    author: "Miso2233"
+    date: "2026-06-15"
+    duration_s: 236
+    one_liner: ""
+    github_links:
+      - https://github.com/Miso2233/SonettoHere
+    other_links: []
+    card_file: "cards/BV1JGJG6pEor.md"
+    status: pending
+  - id: BV1K2546oEkg
+    title: "开源一个 PPT Skill｜压进了我 10 年的设计经验"
+    author: "歸藏的AI工具箱"
+    date: "2026-05-11"
+    duration_s: 148
+    one_liner: ""
+    github_links: []
+    other_links: []
+    card_file: "cards/BV1K2546oEkg.md"
+    status: pending
+  - id: BV1PN5i62Ebm
+    title: "WenzAgent开源了，多Agent协同框架"
+    author: "果冻橙橙君"
+    date: "2026-05-15"
+    duration_s: 335
+    one_liner: ""
+    github_links:
+      - https://github.com/lyming99/wenzagent
+    other_links: []
+    card_file: "cards/BV1PN5i62Ebm.md"
+    status: pending
+  - id: BV1QGEz6GENU
+    title: "GitHub 6月11日 热榜前十：这 10 个项目正在爆火"
+    author: "大雄AI实战"
+    date: "2026-06-11"
+    duration_s: 439
+    one_liner: ""
+    github_links:
+      - https://github.com/addyosmani/agent-skills
+      - https://github.com/apple/container
+      - https://github.com/phuryn/pm-skills
+      - https://github.com/msitarzewski/agency-agents
+      - https://github.com/obra/superpowers
+      - https://github.com/soxoj/maigret
+      - https://github.com/refactoringhq/tolaria
+      - https://github.com/masterking32/MasterDnsVPN
+      - https://github.com/maziyarpanahi/openmed
+      - https://github.com/x1xhlol/system-prompts-and-models-of-ai-tools
+    other_links: []
+    card_file: "cards/BV1QGEz6GENU.md"
+    status: pending
+  - id: BV1VZVW6ZE9G
+    title: "我把自己的知识库系统开源了：一句话初始化，Agent 自动维护"
+    author: "月明水清深"
+    date: "2026-05-28"
+    duration_s: 317
+    one_liner: ""
+    github_links:
+      - https://github.com/zzyong24/thirdspace-vault-template
+      - https://github.com/zzyong24/thirdspace-dashboard
+    other_links: []
+    card_file: "cards/BV1VZVW6ZE9G.md"
+    status: pending
+  - id: BV1YAc8zdENn
+    title: "【个人开源项目】每个读者都幻想过改写结局，我把这件事做出来了"
+    author: "损坏人形"
+    date: "2026-02-12"
+    duration_s: 1557
+    one_liner: ""
+    github_links: []
+    other_links: []
+    card_file: "cards/BV1YAc8zdENn.md"
+    status: pending
+  - id: BV1bdJ36AECj
+    title: "单人耗时6个月开发的全栈Agent系统，10W行代码已开源！"
+    author: "-向井户"
+    date: "2026-06-15"
+    duration_s: 283
+    one_liner: ""
+    github_links:
+      - https://github.com/JJJJSTIYYYY/Apix
+    other_links: []
+    card_file: "cards/BV1bdJ36AECj.md"
+    status: pending
+  - id: BV1erE26iEgv
+    title: "开源语析 Yuxi 0.7 知识库、知识图谱演示"
+    author: "张文杰Coding"
+    date: "2026-06-09"
+    duration_s: 297
+    one_liner: ""
+    github_links:
+      - https://github.com/xerrors/Yuxi
+    other_links:
+      - https://xerrors.github.io/Yuxi/
+    card_file: "cards/BV1erE26iEgv.md"
+    status: pending
+  - id: BV1ftEv61EkH
+    title: "Skill自动化工作流：告别手动做画面！从一段文字到爆款精美视频，全自动一键生成！"
+    author: "YangAgent"
+    date: "2026-06-11"
+    duration_s: 609
+    one_liner: ""
+    github_links: []
+    other_links:
+      - https://t.zsxq.com/1TNtY
+    card_file: "cards/BV1ftEv61EkH.md"
+    status: pending
+  - id: BV1j19oB4E8C
+    title: "全球首个！AI 全自动生成Live2D模型，建模终于解放了！"
+    author: "狙七在干嘛"
+    date: "2026-05-03"
+    duration_s: 23
+    one_liner: ""
+    github_links:
+      - https://github.com/shitagaki-lab/see-through
+    other_links:
+      - https://vtuber2d.ai
+    card_file: "cards/BV1j19oB4E8C.md"
+    status: pending
+  - id: BV1uQVP6wEcB
+    title: "【神器】一周新增腾讯视频+爱奇艺双平台，10平台全覆盖！还做了视频抽帧封面编辑器和草稿箱"
+    author: "程序员老蔡"
+    date: "2026-05-26"
+    duration_s: 349
+    one_liner: ""
+    github_links:
+      - https://github.com/DevilJie/social-auto-upload-web-ui
+    other_links:
+      - https://blog.cjxch.com
+      - https://pan.quark.cn/s/37d4e25fc920?pwd=2Pse
+    card_file: "cards/BV1uQVP6wEcB.md"
+    status: pending
+  - id: BV1uc9WBEEww
+    title: "动态登录页面"
+    author: "蓝珂_lanke"
+    date: "2026-04-02"
+    duration_s: 41
+    one_liner: ""
+    github_links: []
+    other_links: []
+    card_file: "cards/BV1uc9WBEEww.md"
+    status: pending
+  - id: BV1uzJ56rEQ1
+    title: "【开源AI助手】社区版v4.2发布 双龙虾接入 高自由度全能型助手 枫云AI【B站AI创造公开赛】"
+    author: "枫影剑wind"
+    date: "2026-06-14"
+    duration_s: 696
+    one_liner: ""
+    github_links:
+      - https://github.com/MewCo-AI/mewco_ai_assistant_comm
+    other_links:
+      - https://pan.baidu.com/s/1BhkWNMuqizxGAi36MR7_qg?pwd=maia
+      - https://mewco-ai.github.io/2024/07/09/asstcomm/
+      - https://mewco-ai.github.io/2024/03/13/engine/
+    card_file: "cards/BV1uzJ56rEQ1.md"
+    status: pending
+  - id: BV1v1JV6mEyd
+    title: "可爱晕！用小黑skill定制自己的配图skill！"
+    author: "Esther不二"
+    date: "2026-06-13"
+    duration_s: 125
+    one_liner: ""
+    github_links: []
+    other_links: []
+    card_file: "cards/BV1v1JV6mEyd.md"
+    status: pending
+  - id: BV1ypEz6iEfV
+    title: "开源第 3 天：我把 README、许可证和 demo 项目补齐了"
+    author: "AitalkCloud"
+    date: "2026-06-11"
+    duration_s: 87
+    one_liner: ""
+    github_links: []
+    other_links: []
+    card_file: "cards/BV1ypEz6iEfV.md"
+    status: pending
+  - id: BV1zLEQ6fEHT
+    title: "剪辑必备 Topaz Video Pro1.6.2 视频增强 学习工具 永久激活 附 调色预设 最新版本地大模型库 MAC win"
+    author: "FoTo色和尚Prod"
+    date: "2026-06-12"
+    duration_s: 53
+    one_liner: ""
+    github_links: []
+    other_links:
+      - https://pan.quark.cn/s/b33440e08674
+      - https://pan.quark.cn/s/b7cc226011c0
+      - https://pan.quark.cn/s/0d79a58e58d5
+      - https://pan.quark.cn/s/ae6c7791a1ec
+      - https://pan.quark.cn/s/c1fe56d3d56c
+    card_file: "cards/BV1zLEQ6fEHT.md"
+    status: pending

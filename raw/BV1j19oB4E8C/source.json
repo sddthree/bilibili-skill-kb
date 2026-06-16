@@ -1,0 +1,11 @@
+{
+  "title": "全球首个！AI 全自动生成Live2D模型，建模终于解放了！",
+  "bvid": "BV1j19oB4E8C",
+  "aid": 116509460401271,
+  "author": "狙七在干嘛",
+  "duration": 23,
+  "description": "最近我试着做了个AI Agent自动生成Live2D模型的小工具，目前还非常初期。输入一张图，它会尝试自动扣图、分层、绑骨骼，生成最基础的可动模型。\n整个过程全靠AI自己跑，没有人工干预。效果肯定还有很多不足，视频里都是真实演示，没有剪掉失败案例。\n如果你对这个方向感兴趣，或者有好的建议，欢迎在评论区告诉我，非常需要大家的意见和反馈，一起把这个东西往能用的方向做。谢谢大家～\n\n如果你对这个项目感兴趣，想以后收到更新消息，欢迎去 https://vtuber2d.ai 留下你的电邮，我会在有新进度的时候通知大家。\n\n图像拆分我们用的是：https://github.com/shitagaki-lab/see-through",
+  "publish_date": 1777793410,
+  "tags": "",
+  "url": "https://www.bilibili.com/video/BV1j19oB4E8C"
+}

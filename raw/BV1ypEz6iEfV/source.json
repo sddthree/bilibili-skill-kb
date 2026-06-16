@@ -1,0 +1,11 @@
+{
+  "title": "开源第 3 天：我把 README、许可证和 demo 项目补齐了",
+  "bvid": "BV1ypEz6iEfV",
+  "aid": 116731859372608,
+  "author": "AitalkCloud",
+  "duration": 87,
+  "description": "这次推进到 Phase 2：TTS Provider 解耦。\n\n开源版最怕的一件事是：代码虽然放出来了，但关键能力还绑在某个固定后端上。\n\nTTS 就是这种典型问题。\n\n不同用户的环境差异很大：有人想接 GPT-SoVITS，有人想接 Fish Speech、Piper、ChatTTS，也有人已经有自己的本地语音服务。\n\n所以这一步没有急着接某个具体模型，而是先把语音合成改成统一接口。\n\n这次主要完成了：\n\n- 定义 `TTSProvider` 协议\n- 默认 `manual` Provider 不偷偷联网\n- 未配置 TTS 时，仍然可以编辑和估算时长\n- 新增 `local-http` Provider，可接本地或自托管服务\n- 本地服务只要返回 `audioBase64` 或 data URL，就能被创作器接住\n- 预览、试听、导出逐步走同一个 TTS 客户端\n- 导出链路不再悄悄保存空音频\n- 新增 TTS Provider 单元测试\n\n这一步的重点不是“支持了哪个模型”，而是让开源版先有一个清楚的扩展点。\n\n以后接 GPT-SoVITS、Fish Speech、Piper 或其他本地 TTS，本质上就是写不同的 Provider 适配器。\n\n我希望开源版默认是安静的：不联网、不调用私有后端、不要求用户必须有云厂商账号。\n\n但如果用户愿意配置自己的本地服务，它也应该能接得住。\n\n下一步进入 Phase 3：补 README、许可证、贡献指南、FAQ、Roadmap 和最小 demo 项目，让陌生人第一次打开仓库时不迷路。",
+  "publish_date": 1781186895,
+  "tags": "",
+  "url": "https://www.bilibili.com/video/BV1ypEz6iEfV"
+}

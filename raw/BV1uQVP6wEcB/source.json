@@ -1,0 +1,11 @@
+{
+  "title": "【神器】一周新增腾讯视频+爱奇艺双平台，10平台全覆盖！还做了视频抽帧封面编辑器和草稿箱",
+  "bvid": "BV1uQVP6wEcB",
+  "aid": 116641480443784,
+  "author": "程序员老蔡",
+  "duration": 349,
+  "description": "这周给 Social-Auto-Upload-Web-UI 搞了一波大的更新：\n 1. 腾讯视频和爱奇艺两大平台完整接入，登录/上传/封面/定时发布一条龙\n 2. 全部10个平台统一迁移到 CloakBrowser 隐身引擎，反检测策略统一，打包体积大幅缩减\n 3. 新增 FFmpeg 视频抽帧 + 封面编辑器，时间轴拖拽选帧、高清截取、裁剪一气呵成\n 4. 发布中心大改版，三栏布局加手机预览面板\n 5. 草稿箱功能，服务端持久化，编辑时 1:1 完整恢复所有状态\n 6. 上传视频自动填充标题、渠道配置不再丢失等一堆体验优化\n \n 项目完全开源，一个工具搞定抖音/B站/小红书/快手/YouTube/TikTok/视频号/百家号/腾讯视频/爱奇艺 10大平台的一键分发。\n\n相关链接：\nGitHub 仓库：https://github.com/DevilJie/social-auto-upload-web-ui\n- 个人博客：https://blog.cjxch.com\n- 夸克网盘下载：https://pan.quark.cn/s/37d4e25fc920?pwd=2Pse\n- 企鹅交流群：476864364",
+  "publish_date": 1779809618,
+  "tags": "",
+  "url": "https://www.bilibili.com/video/BV1uQVP6wEcB"
+}

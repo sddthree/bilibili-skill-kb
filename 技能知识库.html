@@ -1,0 +1,338 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>技能知识库 · 技能包</title>
+<style>
+/* === Reset & Base === */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html { font-size: 16px; }
+body {
+    font-family: 'EB Garamond','Noto Serif SC','Source Han Serif SC','Songti SC','STSong','SimSun',serif;
+    background: #F8F4ED; color: #3B3D3F; line-height: 1.7;
+    min-height: 100vh;
+}
+
+/* === Header === */
+header {
+    padding: 40px 24px 24px;
+    max-width: 1200px; margin: 0 auto;
+}
+header h1 {
+    font-size: 2.2rem; font-weight: 500; color: #3B3D3F;
+    letter-spacing: .01em; margin-bottom: 4px;
+}
+header .sub {
+    color: #8E9196; font-size: .95rem;
+}
+.stats {
+    display: flex; gap: 24px; margin-top: 16px;
+    font-size: .85rem; color: #6B6F73;
+}
+.stats span { color: #537D96; font-weight: 500; }
+
+/* === Toolbar === */
+.toolbar {
+    max-width: 1200px; margin: 0 auto 24px; padding: 0 24px;
+    display: flex; gap: 12px; flex-wrap: wrap; align-items: center;
+}
+.search-box {
+    flex: 1; min-width: 200px; max-width: 400px;
+    padding: 8px 14px; border: 1px solid rgba(122,96,88,.18);
+    border-radius: 4px; background: #FCFAF5; font-family: inherit;
+    font-size: .9rem; color: #3B3D3F; outline: none;
+    transition: border-color .15s;
+}
+.search-box:focus { border-color: #537D96; }
+.search-box::placeholder { color: #8E9196; }
+
+.tag-filter {
+    display: flex; gap: 6px; flex-wrap: wrap;
+}
+.tag-chip {
+    padding: 3px 10px; font-size: .78rem; font-weight: 500;
+    border-radius: 4px; background: rgba(83,125,150,.08); color: #456A80;
+    cursor: pointer; border: 1px solid transparent;
+    transition: all .15s; user-select: none;
+    font-family: system-ui,-apple-system,'PingFang SC',sans-serif;
+}
+.tag-chip:hover { background: rgba(83,125,150,.16); }
+.tag-chip.active {
+    background: #537D96; color: #FCFAF5; border-color: #537D96;
+}
+
+/* === Grid === */
+.grid {
+    max-width: 1200px; margin: 0 auto; padding: 0 24px 60px;
+    display: grid; grid-template-columns: repeat(auto-fill, minmax(360px, 1fr));
+    gap: 16px;
+}
+
+/* === Card === */
+.card {
+    background: #FCFAF5; border: 1px solid rgba(122,96,88,.18);
+    border-radius: 4px; padding: 20px 22px;
+    cursor: pointer; transition: box-shadow .2s, border-color .2s;
+    display: flex; flex-direction: column; gap: 10px;
+}
+.card:hover {
+    box-shadow: 0 1px 4px rgba(59,61,63,.09);
+    border-color: rgba(83,125,150,.25);
+}
+
+.card-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 8px; }
+.card-title {
+    font-size: 1.05rem; font-weight: 500; color: #3B3D3F;
+    line-height: 1.5; letter-spacing: .005em; flex: 1;
+}
+.card-bvid {
+    font-family: 'JetBrains Mono',ui-monospace,monospace;
+    font-size: .7rem; color: #8E9196; white-space: nowrap;
+    padding-top: 3px;
+}
+
+.card-meta {
+    font-size: .78rem; color: #8E9196;
+    font-family: system-ui,-apple-system,'PingFang SC',sans-serif;
+    display: flex; gap: 12px;
+}
+
+.card-one-liner {
+    font-size: .88rem; color: #6B6F73; line-height: 1.65;
+    display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical;
+    overflow: hidden;
+}
+
+.card-tags {
+    display: flex; gap: 4px; flex-wrap: wrap;
+}
+.card-tags .tag {
+    display: inline-flex; padding: 2px 7px; font-size: .7rem; font-weight: 500;
+    border-radius: 4px; background: rgba(83,125,150,.06); color: #6B6F73;
+    font-family: system-ui,-apple-system,'PingFang SC',sans-serif;
+}
+
+.card-gh {
+    display: flex; gap: 6px; flex-wrap: wrap; align-items: center;
+}
+.card-gh a {
+    font-size: .78rem; color: #537D96; text-decoration: underline;
+    text-decoration-thickness: 1px; text-underline-offset: 2px;
+    text-decoration-color: rgba(83,125,150,.4);
+    font-family: 'JetBrains Mono',ui-monospace,monospace;
+    max-width: 250px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
+}
+.card-gh a:hover { color: #456A80; text-decoration-color: currentColor; }
+
+/* === Expanded Detail === */
+.card.expanded {
+    cursor: default; grid-column: 1 / -1; max-width: 100%;
+    padding: 28px 32px;
+}
+.card.expanded .card-one-liner { -webkit-line-clamp: unset; }
+.card.expanded .card-title { font-size: 1.35rem; border-bottom: 1px solid rgba(122,96,88,.18); padding-bottom: 12px; }
+
+.detail-section {
+    margin-top: 16px;
+}
+.detail-section h3 {
+    font-size: .95rem; font-weight: 500; color: #537D96;
+    margin-bottom: 8px; letter-spacing: .005em;
+}
+.detail-section p, .detail-section li {
+    font-size: .9rem; color: #3B3D3F; line-height: 1.75;
+}
+.detail-section ul { list-style: none; padding: 0; }
+.detail-section li::before { content: '— '; color: #8E9196; }
+.detail-section li { margin: 3px 0; }
+
+.detail-section blockquote {
+    border-left: 2px solid #537D96; padding: 4px 0 4px 12px;
+    color: #6B6F73; font-style: italic; margin: 6px 0;
+}
+
+.empty-state {
+    grid-column: 1 / -1; text-align: center; padding: 60px 24px;
+    color: #8E9196; font-size: .95rem;
+}
+.close-btn {
+    font-family: system-ui,sans-serif; font-size: .8rem; color: #8E9196;
+    cursor: pointer; padding: 4px 10px; border: 1px solid rgba(122,96,88,.18);
+    border-radius: 4px; background: transparent; transition: all .15s;
+    align-self: flex-end;
+}
+.close-btn:hover { color: #537D96; border-color: #537D96; }
+
+/* === Responsive === */
+@media (max-width: 880px) {
+    .grid { grid-template-columns: 1fr; }
+    header h1 { font-size: 1.6rem; }
+}
+</style>
+</head>
+<body>
+
+<header>
+    <h1>技能知识库</h1>
+    <p class="sub">B站收藏夹 · 技能包 · 23个视频</p>
+    <div class="stats">
+        <div>📦 <span>25</span> 张技能卡片</div>
+        <div>⭐ <span>15</span> 个含GitHub链接</div>
+        <div>🔗 <span>35</span> 个开源仓库</div>
+    </div>
+</header>
+
+<div class="toolbar">
+    <input type="text" class="search-box" placeholder="搜索技能标题、作者、描述…" oninput="filterCards()" id="searchInput">
+    <div class="tag-filter" id="tagFilter"></div>
+</div>
+
+<div class="grid" id="cardGrid"></div>
+
+<script>
+const cardsData = [{"id": "BV1j19oB4E8C", "title": "全球首个！AI 全自动生成Live2D模型，建模终于解放了！", "author": "狙七在干嘛", "date": "2026-05-03", "duration_s": 0, "tags": "[Live2D, AI自动建模, 计算机视觉, Agent工具, 图像处理]", "source_url": "https://www.bilibili.com/video/BV1j19oB4E8C", "one_liner": "输入一张角色图，AI Agent自动完成抠图、分层、绑骨骼，生成基础可动Live2D模型。", "github_links": ["https://github.com/shitagaki-lab/see-through"], "core": "1. **自动化流程**：AI Agent接管整个Live2D制作管线——抠图 → 分层 → 骨骼绑定 → 可动输出，全程无需人工干预\n2. **当前阶段**：项目非常初期，视频展示了真实演示（含失败案例），仍在快速迭代中\n3. **市场需求验证**：评论区普遍认为Live2D建模定价过高（基础款也价格不菲），AI自动化在这个方向有明确的降本空间", "scenarios": "- VTuber/虚拟主播快速原型制作\n- 独立游戏角色立绘转Live2D\n- 低成本Live2D模型快速验证\n- 对现有手工建模流程的AI替代方案探索", "limits": "- 项目处于早期阶段，效果仍不稳定\n- 仅支持最基础的可动，复杂骨骼和参数需后续迭代\n- 目前为内测制，需预约名额", "body": "# AI全自动Live2D生成\n\n**一句话**: 输入一张角色图，AI Agent自动完成抠图、分层、绑骨骼，生成基础可动Live2D模型。\n\n## 核心内容\n\n1. **自动化流程**：AI Agent接管整个Live2D制作管线——抠图 → 分层 → 骨骼绑定 → 可动输出，全程无需人工干预\n2. **当前阶段**：项目非常初期，视频展示了真实演示（含失败案例），仍在快速迭代中\n3. **市场需求验证**：评论区普遍认为Live2D建模定价过高（基础款也价格不菲），AI自动化在这个方向有明确的降本空间\n\n## 开源链接\n\n- **图像拆分工具**：https://github.com/shitagaki-lab/see-through\n- **项目官网（预约/更新通知）**：https://vtuber2d.ai\n\n## 使用方式\n\n```text\n目前为早期内测阶段，需通过 vtuber2d.ai 预约报名\n输入：一张角色图片\n输出：基础可动Live2D模型\n```\n\n## 适用场景\n\n- VTuber/虚拟主播快速原型制作\n- 独立游戏角色立绘转Live2D\n- 低成本Live2D模型快速验证\n- 对现有手工建模流程的AI替代方案探索\n\n## 关键限制\n\n- 项目处于早期阶段，效果仍不稳定\n- 仅支持最基础的可动，复杂骨骼和参数需后续迭代\n- 目前为内测制，需预约名额\n\n## 关联技能\n\n- （待补充）其他AI图像/视频生成工具\n- Live2D Cubism SDK 手动建模（作为AI生成后的精修方案）\n\n## 社区反馈\n\n> \"中水平以下普通建模感觉三年内就可以换个行业了\" — 383赞\n> \"除了那些高精度的，一些很基础的不明白怎么卖这么贵的\" — 223赞"}, {"id": "BV12JEz6qEv7", "title": "md2video v0.1.5 自我介绍：把一份文稿变成会说话的视频", "author": "isomoes", "date": "2026-06-10", "duration_s": 220, "tags": "[视频生成, AI Agent, Skill, 自动化, 内容创作, B站]", "source_url": "https://www.bilibili.com/video/BV12JEz6qEv7", "one_liner": "为Agent设计的Markdown→视频工作流，六步流水线将文稿变成带中文解说的幻灯片视频，并自动发布到B站。", "github_links": ["https://github.com/isomoes-video/md2video"], "core": "1. **六步流水线**：生成幻灯片+解说稿 → 逐页配音 → 合成视频（主链路） → 可选生成简介/封面 → 发布到B站\n2. **Agent友好**：每个阶段一个prompt，人工审核后再进入下一步，所有产物收在同一工作区目录\n3. **B站一键发布**（v0.1.5新特性）：上传脚本直接读取本地浏览器cookie，标题简介取自intro.txt、封面取自thumbnail.png，发布前先dry-run预览\n4. **仓库结构清晰**：`prompts/`（Agent阶段指令）+ `scripts/`（可独立运行的Python工具）", "scenarios": "- 技术博客转视频教程\n- 知识分享内容批量视频化\n- Agent自动化内容生产流水线\n- 与Hana技能系统集成，实现文稿→视频全自动", "limits": "- 配音质量取决于TTS引擎\n- B站上传需读取本地浏览器cookie（与本次采集遇到的cookie问题类似）", "body": "# md2video：文稿一键变视频\n\n**一句话**: 为Agent设计的Markdown→视频工作流，六步流水线将文稿变成带中文解说的幻灯片视频，并自动发布到B站。\n\n## 核心内容\n\n1. **六步流水线**：生成幻灯片+解说稿 → 逐页配音 → 合成视频（主链路） → 可选生成简介/封面 → 发布到B站\n2. **Agent友好**：每个阶段一个prompt，人工审核后再进入下一步，所有产物收在同一工作区目录\n3. **B站一键发布**（v0.1.5新特性）：上传脚本直接读取本地浏览器cookie，标题简介取自intro.txt、封面取自thumbnail.png，发布前先dry-run预览\n4. **仓库结构清晰**：`prompts/`（Agent阶段指令）+ `scripts/`（可独立运行的Python工具）\n\n## 开源链接\n\n- https://github.com/isomoes-video/md2video\n\n## 使用方式\n\n```bash\n# 克隆仓库后，配置Agent即可使用\n# 输入：Markdown文稿\n# 输出：带中文解说的幻灯片视频\n```\n\n## 适用场景\n\n- 技术博客转视频教程\n- 知识分享内容批量视频化\n- Agent自动化内容生产流水线\n- 与Hana技能系统集成，实现文稿→视频全自动\n\n## 关键限制\n\n- 配音质量取决于TTS引擎\n- B站上传需读取本地浏览器cookie（与本次采集遇到的cookie问题类似）"}, {"id": "BV14oJu69EFf", "title": "自研智能体发布了,只有2M_zf3d_Agent_发布_你可以继续开发你自己的任何功能了", "author": "朱峰社区", "date": "2026-06-14", "duration_s": 184, "tags": "[AI Agent, 桌面助手, 开源工具, 电脑操控]", "source_url": "https://www.bilibili.com/video/BV14oJu69EFf", "one_liner": "仅2MB的超轻量桌面AI Agent，130+操作能力，ReAct推理+三级记忆+自我进化。", "github_links": [], "core": "1. **超小体积**：不到2MB，极低资源占用\n2. **130+操作能力**：文件管理、网页操作、系统控制、屏幕识别、代码开发、消息发送、AI绘图等\n3. **ReAct推理模式**：先思考再行动，复杂任务自动拆解为多步骤执行，失败自动重试\n4. **三级记忆系统**：记住用户偏好和重要信息，越用越懂你\n5. **三种工作模式**：商量模式（先确认）、执行模式（直接操作）、无人值守（自动循环）\n6. **自我进化**：可自己开发新功能、修复Bug", "scenarios": "- 轻量级桌面AI助手（与枫云AI对比：更小但功能更全）\n- 本地电脑自动化操作\n- 低配设备的AI助手方案", "limits": "- 最低要求Windows 10 + Python 3.9 + DeepSeek API Key\n- 2M体积可能意味着核心功能依赖云端API", "body": "# ZF3D Agent：2M超小桌面AI助手\n\n**一句话**: 仅2MB的超轻量桌面AI Agent，130+操作能力，ReAct推理+三级记忆+自我进化。\n\n## 核心内容\n\n1. **超小体积**：不到2MB，极低资源占用\n2. **130+操作能力**：文件管理、网页操作、系统控制、屏幕识别、代码开发、消息发送、AI绘图等\n3. **ReAct推理模式**：先思考再行动，复杂任务自动拆解为多步骤执行，失败自动重试\n4. **三级记忆系统**：记住用户偏好和重要信息，越用越懂你\n5. **三种工作模式**：商量模式（先确认）、执行模式（直接操作）、无人值守（自动循环）\n6. **自我进化**：可自己开发新功能、修复Bug\n\n## 其他链接\n\n- 下载：https://www.zf3d.com/Products.asp?id=15599\n\n## 适用场景\n\n- 轻量级桌面AI助手（与枫云AI对比：更小但功能更全）\n- 本地电脑自动化操作\n- 低配设备的AI助手方案\n\n## 关键限制\n\n- 最低要求Windows 10 + Python 3.9 + DeepSeek API Key\n- 2M体积可能意味着核心功能依赖云端API"}, {"id": "BV15CjP67Eis", "title": "Windows MCP！AI控制电脑！无需视觉模型！", "author": "AI产品狙击手", "date": "2026-06-15", "duration_s": 96, "tags": "[自动化/MCP, Windows, AI控制, 开源工具]", "source_url": "https://www.bilibili.com/video/BV15CjP67Eis", "one_liner": "Windows平台的MCP工具，让AI直接控制电脑操作，无需依赖视觉模型。", "github_links": [], "core": "（简介为空，待转录完成后补充。推测：通过MCP协议暴露Windows系统操作接口给AI Agent）", "scenarios": "- AI自动化电脑操作\n- 无需屏幕识别的系统指令执行\n- 与Hana配合实现本地任务自动化", "limits": "", "body": "# Windows MCP：AI控制电脑\n\n**一句话**: Windows平台的MCP工具，让AI直接控制电脑操作，无需依赖视觉模型。\n\n## 核心内容\n\n（简介为空，待转录完成后补充。推测：通过MCP协议暴露Windows系统操作接口给AI Agent）\n\n## 适用场景\n\n- AI自动化电脑操作\n- 无需屏幕识别的系统指令执行\n- 与Hana配合实现本地任务自动化"}, {"id": "BV15HJg6qE4C", "title": "我把女朋友做进了桌面里，还顺手开源了一个免费版", "author": "增殖的指名者", "date": "2026-06-15", "duration_s": 97, "tags": "[桌面工具, 开源项目, 桌宠, 陪伴型应用]", "source_url": "https://www.bilibili.com/video/BV15HJg6qE4C", "one_liner": "开源免费的桌面宠物工具，支持休息/比心/送信/睡觉等动作，轻量干净，无AI对话。", "github_links": ["https://github.com/XIAODUOLU/WPartner"], "core": "1. **开源通用版「愿屿·小愿」**：信使小宠物，支持多动作切换\n2. **完整桌宠功能**：大小切换、速度切换、锁定、鼠标穿透、托盘菜单、开机自启\n3. **轻量干净**：不加入AI对话，定位为小而美的桌面陪伴工具\n4. **可定制**：支持定制专属形象（私信UP主定制开发）", "scenarios": "- 桌面美化与陪伴\n- 桌宠技术方案参考\n- 可结合AI对话能力二次开发（如接入Hana）", "limits": "- 功能偏向轻量陪伴，非生产力工具\n- 定制版需联系开发者", "body": "# WPartner / 愿屿·小愿：开源桌面宠物\n\n**一句话**: 开源免费的桌面宠物工具，支持休息/比心/送信/睡觉等动作，轻量干净，无AI对话。\n\n## 核心内容\n\n1. **开源通用版「愿屿·小愿」**：信使小宠物，支持多动作切换\n2. **完整桌宠功能**：大小切换、速度切换、锁定、鼠标穿透、托盘菜单、开机自启\n3. **轻量干净**：不加入AI对话，定位为小而美的桌面陪伴工具\n4. **可定制**：支持定制专属形象（私信UP主定制开发）\n\n## 开源链接\n\n- https://github.com/XIAODUOLU/WPartner\n\n## 适用场景\n\n- 桌面美化与陪伴\n- 桌宠技术方案参考\n- 可结合AI对话能力二次开发（如接入Hana）\n\n## 关键限制\n\n- 功能偏向轻量陪伴，非生产力工具\n- 定制版需联系开发者"}, {"id": "BV1ArEi6dEmY", "title": "我给国际学术会议做了一个 AI 助手，40 天回答了 500+ 个问题", "author": "阿呆591", "date": "2026-06-10", "duration_s": 152, "tags": "[AI Agent, RAG, 学术会议, LLM应用, 会议服务]", "source_url": "https://www.bilibili.com/video/BV1ArEi6dEmY", "one_liner": "为国际学术会议开发的RAG+LLM智能问答系统，上线40天服务400+访客、回答500+问题。", "github_links": [], "core": "1. **自然语言问答**：参会者无需翻阅邮件/PDF/网页，直接提问获取信息\n2. **六大功能模块**：\n   - AI智能问答（报告时间、会场位置、邀请函等）\n   - 个性化邀请函自动生成\n   - 会议日程智能查询\n   - Keynote信息检索\n   - AI论文阅读（土木工程方向）\n   - 周报新闻视频 + 匿名留言反馈\n3. **验证数据**：40天400+访客、500+问答，实际落地验证", "scenarios": "- 学术会议/行业会议的AI服务方案参考\n- RAG知识库在会议场景的落地实践\n- 医疗学术会议中类似方案的借鉴", "limits": "", "body": "# 学术会议AI助手：SMLLM 2026\n\n**一句话**: 为国际学术会议开发的RAG+LLM智能问答系统，上线40天服务400+访客、回答500+问题。\n\n## 核心内容\n\n1. **自然语言问答**：参会者无需翻阅邮件/PDF/网页，直接提问获取信息\n2. **六大功能模块**：\n   - AI智能问答（报告时间、会场位置、邀请函等）\n   - 个性化邀请函自动生成\n   - 会议日程智能查询\n   - Keynote信息检索\n   - AI论文阅读（土木工程方向）\n   - 周报新闻视频 + 匿名留言反馈\n3. **验证数据**：40天400+访客、500+问答，实际落地验证\n\n## 其他链接\n\n- 体验地址：https://www.cnercrail.com/\n\n## 适用场景\n\n- 学术会议/行业会议的AI服务方案参考\n- RAG知识库在会议场景的落地实践\n- 医疗学术会议中类似方案的借鉴\n\n## 与青梅的关联\n\n可作为乳腺专科/眼科医学学术会议的AI助手方案参考，会议场景的RAG问答设计思路可直接借鉴。"}, {"id": "BV1DfEr6UE32", "title": "开源免费，本地电脑变成\\\"公网服务器\\\"，他人也能访问！", "author": "小宇Boi", "date": "2026-06-11", "duration_s": 290, "tags": "[部署/服务器, 开源工具, Skill, Cloudflare, 内网穿透]", "source_url": "https://www.bilibili.com/video/BV1DfEr6UE32", "one_liner": "开源Skill，将本地电脑通过Cloudflare Tunnel暴露为公网可访问的服务器，无需购买云主机。", "github_links": ["https://github.com/xiaoyuboi/cloudflare-tunnel-skill"], "core": "1. **两种部署模式**：临时部署随机分配域名，长期部署需自备域名\n2. **Agent友好**：直接将此Skill发给Agent即可自动完成部署配置\n3. **零成本公网**：基于Cloudflare Tunnel免费方案", "scenarios": "- 本地AI服务/Web应用对外演示\n- 临时公网测试环境搭建\n- 无需购买服务器的轻量级公网部署", "limits": "- 流量走Cloudflare，国内访问速度可能受影响\n- 临时部署域名随机，不适合长期稳定场景", "body": "# Cloudflare Tunnel Skill：本地一键变公网\n\n**一句话**: 开源Skill，将本地电脑通过Cloudflare Tunnel暴露为公网可访问的服务器，无需购买云主机。\n\n## 核心内容\n\n1. **两种部署模式**：临时部署随机分配域名，长期部署需自备域名\n2. **Agent友好**：直接将此Skill发给Agent即可自动完成部署配置\n3. **零成本公网**：基于Cloudflare Tunnel免费方案\n\n## 开源链接\n\n- https://github.com/xiaoyuboi/cloudflare-tunnel-skill\n\n## 适用场景\n\n- 本地AI服务/Web应用对外演示\n- 临时公网测试环境搭建\n- 无需购买服务器的轻量级公网部署\n\n## 关键限制\n\n- 流量走Cloudflare，国内访问速度可能受影响\n- 临时部署域名随机，不适合长期稳定场景"}, {"id": "BV1EKE16rEgU", "title": "让Skill自己训练自己！微软新工具爆火，GitHub已破5k星", "author": "量子位Daily", "date": "2026-06-13", "duration_s": 81, "tags": "[Skill, 微软, 开源工具, AI训练, 自我进化]", "source_url": "https://www.bilibili.com/video/BV1EKE16rEgU", "one_liner": "微软联合上交/同济/复旦开源的Skill自我优化工具，52项测试全部第一，支持跨模型复用。", "github_links": [], "core": "1. **Skill自我进化**：让Skill能自己训练和优化自己，减少人工调优\n2. **SOTA性能**：52项测试全部排名第一\n3. **跨模型复用**：优化后的Skill可在不同模型间迁移\n4. **社区热度**：GitHub标星已超5000", "scenarios": "- Skill自动优化和迭代\n- 跨模型Skill迁移\n- 降低Skill维护的人工成本", "limits": "", "body": "# SkillOpt：微软Skill自我训练工具\n\n**一句话**: 微软联合上交/同济/复旦开源的Skill自我优化工具，52项测试全部第一，支持跨模型复用。\n\n## 核心内容\n\n1. **Skill自我进化**：让Skill能自己训练和优化自己，减少人工调优\n2. **SOTA性能**：52项测试全部排名第一\n3. **跨模型复用**：优化后的Skill可在不同模型间迁移\n4. **社区热度**：GitHub标星已超5000\n\n## 待确认\n\n（简介中未明确提供GitHub地址，需转录后补充搜索。推测关键词：microsoft/SkillOpt）\n\n## 适用场景\n\n- Skill自动优化和迭代\n- 跨模型Skill迁移\n- 降低Skill维护的人工成本"}, {"id": "BV1EvL86RERB", "title": "AI用代码写了一首歌，导入FL Studio居然真能听(已开源)", "author": "增殖的指名者", "date": "2026-05-21", "duration_s": 247, "tags": "[AI音乐, MIDI生成, 开源工具, 程序化编曲, LLM应用]", "source_url": "https://www.bilibili.com/video/BV1EvL86RERB", "one_liner": "开源AI作曲Agent，用自然语言描述音乐情绪，LLM生成结构化MIDI文件，可导入FL Studio等DAW继续编辑。", "github_links": ["https://github.com/XIAODUOLU/Midra"], "core": "1. **自然语言→MIDI**：输入\"孤独夜晚小调，深沉贝斯与氛围弦乐\"，AI输出可编辑的MIDI文件\n2. **结构化编曲**：将音乐拆解为和弦进行、旋律走向、节奏型、乐器分工、段落结构等可参数化模块\n3. **LLM驱动**：利用LLM从海量文本中学到的多模态音乐知识，不直接生成音频而是生成MIDI结构\n4. **保留创作空间**：MIDI格式确保生成后可在DAW中继续编辑调整", "scenarios": "- AI辅助音乐创作和灵感获取\n- 程序化编曲实验\n- 游戏/视频配乐快速原型\n- 非音乐人通过文字描述生成音乐素材", "limits": "- MIDI音质取决于音源库\n- LLM对音乐的理解基于文本描述，不保证音乐理论的严谨性", "body": "# Midra：AI作曲Agent（自然语言→MIDI）\n\n**一句话**: 开源AI作曲Agent，用自然语言描述音乐情绪，LLM生成结构化MIDI文件，可导入FL Studio等DAW继续编辑。\n\n## 核心内容\n\n1. **自然语言→MIDI**：输入\"孤独夜晚小调，深沉贝斯与氛围弦乐\"，AI输出可编辑的MIDI文件\n2. **结构化编曲**：将音乐拆解为和弦进行、旋律走向、节奏型、乐器分工、段落结构等可参数化模块\n3. **LLM驱动**：利用LLM从海量文本中学到的多模态音乐知识，不直接生成音频而是生成MIDI结构\n4. **保留创作空间**：MIDI格式确保生成后可在DAW中继续编辑调整\n\n## 开源链接\n\n- https://github.com/XIAODUOLU/Midra\n\n## 适用场景\n\n- AI辅助音乐创作和灵感获取\n- 程序化编曲实验\n- 游戏/视频配乐快速原型\n- 非音乐人通过文字描述生成音乐素材\n\n## 关键限制\n\n- MIDI音质取决于音源库\n- LLM对音乐的理解基于文本描述，不保证音乐理论的严谨性"}, {"id": "BV1HnEc6WEuX", "title": "PPT-Master 不好用？抱歉，这可能真不是项目问题，越强大的工具越得学习。", "author": "hehugo", "date": "2026-06-04", "duration_s": 835, "tags": "[PPT, 开源工具, AI配图, 教程/指南]", "source_url": "https://www.bilibili.com/video/BV1HnEc6WEuX", "one_liner": "24k star的开源PPT自动生成工具，五分钟从文稿到PPT，由作者亲自演示正确用法。", "github_links": ["https://github.com/hugohe3/ppt-master"], "core": "1. **24k GitHub Star**：高热度开源项目，社区认可度极高\n2. **五分钟生成PPT**：输入文稿即可快速输出排版好的演示文稿\n3. **功能强大但需学习**：作者针对\"不好用\"的反馈录制了详细的使用教程\n4. **双仓库托管**：GitHub + AtomGit（国内加速）", "scenarios": "- 快速文稿转PPT\n- 与歸藏PPT Skill对比参考（不同设计哲学）\n- 配合md2video：PPT-Master生成幻灯片 → md2video转视频", "limits": "- 功能丰富导致学习曲线较陡\n- 需看教程掌握正确用法", "body": "# PPT-Master：24k星的开源PPT生成工具\n\n**一句话**: 24k star的开源PPT自动生成工具，五分钟从文稿到PPT，由作者亲自演示正确用法。\n\n## 核心内容\n\n1. **24k GitHub Star**：高热度开源项目，社区认可度极高\n2. **五分钟生成PPT**：输入文稿即可快速输出排版好的演示文稿\n3. **功能强大但需学习**：作者针对\"不好用\"的反馈录制了详细的使用教程\n4. **双仓库托管**：GitHub + AtomGit（国内加速）\n\n## 开源链接\n\n- https://github.com/hugohe3/ppt-master\n- https://atomgit.com/hugohe3/ppt-master\n\n## 适用场景\n\n- 快速文稿转PPT\n- 与歸藏PPT Skill对比参考（不同设计哲学）\n- 配合md2video：PPT-Master生成幻灯片 → md2video转视频\n\n## 关键限制\n\n- 功能丰富导致学习曲线较陡\n- 需看教程掌握正确用法"}, {"id": "BV1JGJG6pEor", "title": "狂烧10亿token！竭尽全力给你带来最棒的Agent体验！SonettoHere项目全方位介绍！", "author": "Miso2233", "date": "2026-06-15", "duration_s": 236, "tags": "[AI Agent, 开源项目, 智能体系统]", "source_url": "https://www.bilibili.com/video/BV1JGJG6pEor", "one_liner": "全新Agent项目，投入10亿token训练优化，追求最佳Agent交互体验。", "github_links": ["https://github.com/Miso2233/SonettoHere"], "core": "（待转录完成后补充详细功能特性）", "scenarios": "- Agent系统参考和对比\n- 学习Agent交互体验设计", "limits": "- 简介信息极少，需转录后补充", "body": "# SonettoHere：Agent项目\n\n**一句话**: 全新Agent项目，投入10亿token训练优化，追求最佳Agent交互体验。\n\n## 核心内容\n\n（待转录完成后补充详细功能特性）\n\n## 开源链接\n\n- https://github.com/Miso2233/SonettoHere\n\n## 适用场景\n\n- Agent系统参考和对比\n- 学习Agent交互体验设计\n\n## 关键限制\n\n- 简介信息极少，需转录后补充"}, {"id": "BV1K2546oEkg", "title": "开源一个 PPT Skill｜压进了我 10 年的设计经验", "author": "歸藏的AI工具箱", "date": "2026-05-11", "duration_s": 148, "tags": "[PPT, Skill, 设计工具, 开源工具, AI配图]", "source_url": "https://www.bilibili.com/video/BV1K2546oEkg", "one_liner": "开源PPT生成Skill，内置2套主题、4种配色、20+版式，支持AI配图和封面生成。", "github_links": ["https://github.com/op7418/guizang-ppt-skill"], "core": "1. **两套设计主题**：第二套新主题更简洁美观，适合数据与事实性内容\n2. **4种配色 + 20+版式**：灵活组合，覆盖常见演示场景\n3. **AI配图**：支持Codex内置GPT-2.0生成配图和美化截图\n4. **多格式封面**：可生成各平台封面及公众号配图", "scenarios": "- 快速制作项目汇报/基金申报PPT\n- 技术分享/学术演示\n- 需要统一设计风格的批量PPT制作", "limits": "- 依赖Codex Agent运行环境\n- 设计风格目前限两套主题，自定义程度有限", "body": "# 歸藏PPT Skill：AI驱动的PPT自动生成\n\n**一句话**: 开源PPT生成Skill，内置2套主题、4种配色、20+版式，支持AI配图和封面生成。\n\n## 核心内容\n\n1. **两套设计主题**：第二套新主题更简洁美观，适合数据与事实性内容\n2. **4种配色 + 20+版式**：灵活组合，覆盖常见演示场景\n3. **AI配图**：支持Codex内置GPT-2.0生成配图和美化截图\n4. **多格式封面**：可生成各平台封面及公众号配图\n\n## 开源链接\n\n- https://github.com/op7418/guizang-ppt-skill\n\n## 使用方式\n\n```text\n作为Skill安装到支持Codex的Agent环境中\n输入主题和内容大纲 → AI自动生成排版好的PPT\n```\n\n## 适用场景\n\n- 快速制作项目汇报/基金申报PPT\n- 技术分享/学术演示\n- 需要统一设计风格的批量PPT制作\n\n## 关键限制\n\n- 依赖Codex Agent运行环境\n- 设计风格目前限两套主题，自定义程度有限"}, {"id": "BV1PN5i62Ebm", "title": "WenzAgent开源了，多Agent协同框架", "author": "果冻橙橙君", "date": "2026-05-15", "duration_s": 335, "tags": "[AI Agent, 多Agent协同, 开源框架, 智能体]", "source_url": "https://www.bilibili.com/video/BV1PN5i62Ebm", "one_liner": "开源的多Agent协同框架，支持多个AI Agent并行协作完成复杂任务。", "github_links": ["https://github.com/lyming99/wenzagent"], "core": "（待转录完成后补充详细功能特性）", "scenarios": "- 复杂任务拆解为多个Agent并行处理\n- 需要多个专业Agent协同的工作流\n- 与Hana现有Agent体系对比和参考", "limits": "- 简介信息较少，具体功能和架构需等转录后补充", "body": "# WenzAgent：多Agent协同框架\n\n**一句话**: 开源的多Agent协同框架，支持多个AI Agent并行协作完成复杂任务。\n\n## 核心内容\n\n（待转录完成后补充详细功能特性）\n\n## 开源链接\n\n- https://github.com/lyming99/wenzagent\n\n## 适用场景\n\n- 复杂任务拆解为多个Agent并行处理\n- 需要多个专业Agent协同的工作流\n- 与Hana现有Agent体系对比和参考\n\n## 关键限制\n\n- 简介信息较少，具体功能和架构需等转录后补充"}, {"id": "BV1QGEz6GENU", "title": "GitHub 6月11日 热榜前十：这 10 个项目正在爆火", "author": "大雄AI实战", "date": "2026-06-10", "duration_s": 439, "tags": "[GitHub热榜, 开源项目汇总, 趋势追踪]", "source_url": "https://www.bilibili.com/video/BV1QGEz6GENU", "one_liner": "GitHub Trending当日热榜前10项目速览，涵盖Agent Skill、容器、安全工具等热门方向。", "github_links": ["https://github.com/addyosmani/agent-skills", "https://github.com/apple/container", "https://github.com/phuryn/pm-skills", "https://github.com/msitarzewski/agency-agents", "https://github.com/obra/superpowers", "https://github.com/soxoj/maigret", "https://github.com/refactoringhq/tolaria", "https://github.com/masterking32/MasterDnsVPN", "https://github.com/maziyarpanahi/openmed", "https://github.com/x1xhlol/system-prompts-and-models-of-ai-tools", "https://github.com/addyosmani/agent-skills", "https://github.com/apple/container", "https://github.com/phuryn/pm-skills", "https://github.com/msitarzewski/agency-agents", "https://github.com/obra/superpowers", "https://github.com/soxoj/maigret", "https://github.com/refactoringhq/tolaria", "https://github.com/masterking32/MasterDnsVPN", "https://github.com/maziyarpanahi/openmed", "https://github.com/x1xhlol/system-prompts-and-models-of-ai-tools"], "core": "", "scenarios": "- 追踪GitHub技术趋势\n- 发现新的开源工具和框架\n- 定期关注更新（该UP主每日更新热榜）", "limits": "", "body": "# GitHub 2026年6月11日 热榜Top10\n\n**一句话**: GitHub Trending当日热榜前10项目速览，涵盖Agent Skill、容器、安全工具等热门方向。\n\n## 项目清单\n\n| # | 项目 | 方向 |\n|---|------|------|\n| 1 | [agent-skills](https://github.com/addyosmani/agent-skills) | Agent技能集 |\n| 2 | [container](https://github.com/apple/container) | Apple容器工具 |\n| 3 | [pm-skills](https://github.com/phuryn/pm-skills) | 项目管理技能 |\n| 4 | [agency-agents](https://github.com/msitarzewski/agency-agents) | Agent框架 |\n| 5 | [superpowers](https://github.com/obra/superpowers) | 开发者工具 |\n| 6 | [maigret](https://github.com/soxoj/maigret) | 信息收集/OSINT |\n| 7 | [tolaria](https://github.com/refactoringhq/tolaria) | 代码工具 |\n| 8 | [MasterDnsVPN](https://github.com/masterking32/MasterDnsVPN) | VPN工具 |\n| 9 | [openmed](https://github.com/maziyarpanahi/openmed) | 医疗AI |\n| 10 | [system-prompts-and-models-of-ai-tools](https://github.com/x1xhlol/system-prompts-and-models-of-ai-tools) | AI工具Prompt合集 |\n\n## 开源链接\n\n- https://github.com/addyosmani/agent-skills\n- https://github.com/apple/container\n- https://github.com/phuryn/pm-skills\n- https://github.com/msitarzewski/agency-agents\n- https://github.com/obra/superpowers\n- https://github.com/soxoj/maigret\n- https://github.com/refactoringhq/tolaria\n- https://github.com/masterking32/MasterDnsVPN\n- https://github.com/maziyarpanahi/openmed\n- https://github.com/x1xhlol/system-prompts-and-models-of-ai-tools\n\n## 适用场景\n\n- 追踪GitHub技术趋势\n- 发现新的开源工具和框架\n- 定期关注更新（该UP主每日更新热榜）"}, {"id": "BV1VZVW6ZE9G", "title": "我把自己的知识库系统开源了：一句话初始化，Agent 自动维护", "author": "月明水清深", "date": "2026-05-28", "duration_s": 317, "tags": "[知识管理, 开源工具, AI Agent, Obsidian, 个人知识库]", "source_url": "https://www.bilibili.com/video/BV1VZVW6ZE9G", "one_liner": "开源的个人知识库模板 + Obsidian控制台，Agent自动维护知识结构，一句话即可初始化。", "github_links": ["https://github.com/zzyong24/thirdspace-vault-template", "https://github.com/zzyong24/thirdspace-dashboard"], "core": "1. **Agent-native设计**：知识库由AI Agent自动创建、更新和维护，无需手动整理\n2. **双仓库架构**：\n   - Vault Template：知识库模板，定义知识结构和组织方式\n   - Dashboard：Obsidian控制台，可视化浏览和管理\n3. **一句话初始化**：新项目/新领域只需一句话描述，Agent自动搭建知识框架", "scenarios": "- 构建个人/团队知识管理体系\n- 研究项目文献和笔记自动整理\n- 与Hana技能系统互补，形成本地知识网络", "limits": "- 依赖Obsidian作为前端\n- Agent维护质量取决于底层模型能力", "body": "# ThirdSpace：Agent原生的个人知识库\n\n**一句话**: 开源的个人知识库模板 + Obsidian控制台，Agent自动维护知识结构，一句话即可初始化。\n\n## 核心内容\n\n1. **Agent-native设计**：知识库由AI Agent自动创建、更新和维护，无需手动整理\n2. **双仓库架构**：\n   - Vault Template：知识库模板，定义知识结构和组织方式\n   - Dashboard：Obsidian控制台，可视化浏览和管理\n3. **一句话初始化**：新项目/新领域只需一句话描述，Agent自动搭建知识框架\n\n## 开源链接\n\n- https://github.com/zzyong24/thirdspace-vault-template\n- https://github.com/zzyong24/thirdspace-dashboard\n\n## 适用场景\n\n- 构建个人/团队知识管理体系\n- 研究项目文献和笔记自动整理\n- 与Hana技能系统互补，形成本地知识网络\n\n## 关键限制\n\n- 依赖Obsidian作为前端\n- Agent维护质量取决于底层模型能力"}, {"id": "BV1YAc8zdENn", "title": "【个人开源项目】每个读者都幻想过改写结局，我把这件事做出来了", "author": "损坏人形", "date": "2026-02-12", "duration_s": 1557, "tags": "[内容创作, AI互动, 视觉小说, 网文, 开源项目]", "source_url": "https://www.bilibili.com/video/BV1YAc8zdENn", "one_liner": "用AI把网文变成可互动的视觉小说游戏，读者可以做出不同选择，AI实时改写剧情。", "github_links": [], "core": "1. **网文→游戏**：丢入一部小说，自动生成有对话、场景和选择分支的互动视觉小说\n2. **分支叙事**：读者做出的不同选择会导致AI实时改写内容，但保持原著主线\n3. **读者变主角**：从被动阅读变为主动参与叙事\n4. **计划开源**：将在完成后上传GitHub（目标：除夕前后）", "scenarios": "- 网文IP的互动化改编\n- AI叙事与游戏机制的交叉探索\n- 青梅的《星尘旅人》宇宙中可参考的互动叙事形式", "limits": "- 项目尚未开源，需持续关注\n- 1557秒的长视频，转录后应含丰富的技术细节", "body": "# WhatIf：AI网文→互动视觉小说\n\n**一句话**: 用AI把网文变成可互动的视觉小说游戏，读者可以做出不同选择，AI实时改写剧情。\n\n## 核心内容\n\n1. **网文→游戏**：丢入一部小说，自动生成有对话、场景和选择分支的互动视觉小说\n2. **分支叙事**：读者做出的不同选择会导致AI实时改写内容，但保持原著主线\n3. **读者变主角**：从被动阅读变为主动参与叙事\n4. **计划开源**：将在完成后上传GitHub（目标：除夕前后）\n\n## 开源链接\n\n- （尚未开源，UP主计划后续发布）\n\n## 适用场景\n\n- 网文IP的互动化改编\n- AI叙事与游戏机制的交叉探索\n- 青梅的《星尘旅人》宇宙中可参考的互动叙事形式\n\n## 关键限制\n\n- 项目尚未开源，需持续关注\n- 1557秒的长视频，转录后应含丰富的技术细节"}, {"id": "BV1bdJ36AECj", "title": "单人耗时6个月开发的全栈Agent系统，10W行代码已开源！", "author": "-向井户", "date": "2026-06-15", "duration_s": 283, "tags": "[AI Agent, 全栈开发, 开源项目, 智能体系统]", "source_url": "https://www.bilibili.com/video/BV1bdJ36AECj", "one_liner": "单人耗时6个月开发的10万行全栈Agent系统，已完全开源。", "github_links": ["https://github.com/JJJJSTIYYYY/Apix"], "core": "（待转录完成后补充详细功能特性）", "scenarios": "- 全栈Agent系统参考架构\n- 学习复杂Agent系统的工程设计\n- 对比不同Agent框架的设计哲学", "limits": "- 项目规模大（10W行），上手门槛较高\n- 简介信息较少，具体特性需等转录后补充", "body": "# Apix：全栈Agent系统（10W行代码）\n\n**一句话**: 单人耗时6个月开发的10万行全栈Agent系统，已完全开源。\n\n## 核心内容\n\n（待转录完成后补充详细功能特性）\n\n## 开源链接\n\n- https://github.com/JJJJSTIYYYY/Apix\n\n## 适用场景\n\n- 全栈Agent系统参考架构\n- 学习复杂Agent系统的工程设计\n- 对比不同Agent框架的设计哲学\n\n## 关键限制\n\n- 项目规模大（10W行），上手门槛较高\n- 简介信息较少，具体特性需等转录后补充"}, {"id": "BV1erE26iEgv", "title": "开源语析 Yuxi 0.7 知识库、知识图谱演示", "author": "张文杰Coding", "date": "2026-06-08", "duration_s": 297, "tags": "[知识管理, 知识图谱, 开源工具, RAG]", "source_url": "https://www.bilibili.com/video/BV1erE26iEgv", "one_liner": "开源知识库系统，支持知识图谱可视化，将文档转化为结构化知识网络。", "github_links": ["https://github.com/xerrors/Yuxi"], "core": "（待转录完成后补充详细功能特性）", "scenarios": "- 构建可可视化的知识管理系统\n- 文档结构化与知识图谱构建\n- 与ThirdSpace对比，选择适合的知识库方案", "limits": "", "body": "# Yuxi（语析）：开源知识库与知识图谱\n\n**一句话**: 开源知识库系统，支持知识图谱可视化，将文档转化为结构化知识网络。\n\n## 核心内容\n\n（待转录完成后补充详细功能特性）\n\n## 开源链接\n\n- https://github.com/xerrors/Yuxi\n\n## 其他链接\n\n- 项目介绍：https://xerrors.github.io/Yuxi/\n\n## 适用场景\n\n- 构建可可视化的知识管理系统\n- 文档结构化与知识图谱构建\n- 与ThirdSpace对比，选择适合的知识库方案"}, {"id": "BV1ftEv61EkH", "title": "Skill自动化工作流：告别手动做画面！从一段文字到爆款精美视频，全自动一键生成！", "author": "YangAgent", "date": "2026-06-10", "duration_s": 609, "tags": "[视频生成, AI Agent, Skill, 自动化, 多Agent协作, 内容创作]", "source_url": "https://www.bilibili.com/video/BV1ftEv61EkH", "one_liner": "基于HyperFrames动画框架的Skill工作流，输入SRT字幕即可全自动生成4K 60帧代码动画视频，120+布局模板不挑模型。", "github_links": [], "core": "1. **端到端流水线**：SRT字幕 → 智能分镜拆分 → 多Agent并行协作 → 代码动画生成 → 4K 60帧输出\n2. **多Agent并行**：长视频按场景分组（每10个场景一个子Agent），解决单Agent上下文过长的质量下降问题\n3. **120+布局模板**：页面级（非组件级）预设布局，不同模型效果接近一致，不挑模型\n4. **4套主题风格**：暗色科技风、牛皮纸质感、蓝白配色等一键切换\n5. **自然语言微调**：不满意某个片段直接告诉Agent修改，逐场景精准调试\n6. **4K 60帧输出**：代码驱动动画画质远超视频生成模型", "scenarios": "- 知识科普/教学类视频批量制作\n- 技术分享内容视频化\n- 与Hana集成实现内容生产自动化", "limits": "- 依赖Agent运行环境（Claude Code / OpenCode等）\n- 输入需要SRT字幕格式（可搭配上期音频字幕Skill）", "body": "# HyperFrames Skill：文字一键转视频\n\n**一句话**: 基于HyperFrames动画框架的Skill工作流，输入SRT字幕即可全自动生成4K 60帧代码动画视频，120+布局模板不挑模型。\n\n## 核心内容\n\n1. **端到端流水线**：SRT字幕 → 智能分镜拆分 → 多Agent并行协作 → 代码动画生成 → 4K 60帧输出\n2. **多Agent并行**：长视频按场景分组（每10个场景一个子Agent），解决单Agent上下文过长的质量下降问题\n3. **120+布局模板**：页面级（非组件级）预设布局，不同模型效果接近一致，不挑模型\n4. **4套主题风格**：暗色科技风、牛皮纸质感、蓝白配色等一键切换\n5. **自然语言微调**：不满意某个片段直接告诉Agent修改，逐场景精准调试\n6. **4K 60帧输出**：代码驱动动画画质远超视频生成模型\n\n## 其他链接\n\n- 知识星球：https://t.zsxq.com/1TNtY\n\n## 与收藏夹其他Skill的协同\n\n- 可与 **md2video** (BV12JEz6qEv7) 对比：两者都是文稿→视频，HyperFrames侧重高质量动画画面，md2video侧重Agent流水线+B站发布\n- 可与 **歸藏PPT Skill** (BV1K2546oEkg) 组合：PPT内容→视频化\n\n## 适用场景\n\n- 知识科普/教学类视频批量制作\n- 技术分享内容视频化\n- 与Hana集成实现内容生产自动化\n\n## 关键限制\n\n- 依赖Agent运行环境（Claude Code / OpenCode等）\n- 输入需要SRT字幕格式（可搭配上期音频字幕Skill）"}, {"id": "BV1uQVP6wEcB", "title": "【神器】一周新增腾讯视频+爱奇艺双平台，10平台全覆盖！还做了视频抽帧封面编辑器和草稿箱", "author": "程序员老蔡", "date": "2026-05-26", "duration_s": 349, "tags": "[多平台发布, 开源工具, 视频处理, 自动化, 内容创作]", "source_url": "https://www.bilibili.com/video/BV1uQVP6wEcB", "one_liner": "开源的多平台视频自动上传工具，一个工具搞定抖音/B站/小红书/快手/YouTube/TikTok/视频号/百家号/腾讯视频/爱奇艺10大平台的一键分发。", "github_links": ["https://github.com/DevilJie/social-auto-upload-web-ui"], "core": "1. **10平台全覆盖**：抖音、B站、小红书、快手、YouTube、TikTok、视频号、百家号、腾讯视频、爱奇艺——全平台统一登录/上传/封面/定时发布\n2. **视频抽帧 + 封面编辑器**：基于FFmpeg的时间轴拖拽选帧、高清截取、裁剪一体化\n3. **发布中心**：三栏布局 + 手机预览面板，一次编辑同时预览多平台效果\n4. **草稿箱**：服务端持久化，编辑时1:1完整恢复所有状态\n5. **反检测**：统一迁移到CloakBrowser隐身引擎，降低被封风险", "scenarios": "- 内容创作者多平台同步发布\n- 视频分发自动化，减少重复操作\n- 需要跨平台封面统一编辑和预览", "limits": "- 需自行部署（Docker/本地）\n- 各平台风控策略变化可能导致上传失败\n- 部分平台需手动处理验证码", "body": "# Social-Auto-Upload-Web-UI：10平台视频一键分发\n\n**一句话**: 开源的多平台视频自动上传工具，一个工具搞定抖音/B站/小红书/快手/YouTube/TikTok/视频号/百家号/腾讯视频/爱奇艺10大平台的一键分发。\n\n## 核心内容\n\n1. **10平台全覆盖**：抖音、B站、小红书、快手、YouTube、TikTok、视频号、百家号、腾讯视频、爱奇艺——全平台统一登录/上传/封面/定时发布\n2. **视频抽帧 + 封面编辑器**：基于FFmpeg的时间轴拖拽选帧、高清截取、裁剪一体化\n3. **发布中心**：三栏布局 + 手机预览面板，一次编辑同时预览多平台效果\n4. **草稿箱**：服务端持久化，编辑时1:1完整恢复所有状态\n5. **反检测**：统一迁移到CloakBrowser隐身引擎，降低被封风险\n\n## 开源链接\n\n- https://github.com/DevilJie/social-auto-upload-web-ui\n\n## 其他链接\n\n- 个人博客：https://blog.cjxch.com\n\n## 适用场景\n\n- 内容创作者多平台同步发布\n- 视频分发自动化，减少重复操作\n- 需要跨平台封面统一编辑和预览\n\n## 关键限制\n\n- 需自行部署（Docker/本地）\n- 各平台风控策略变化可能导致上传失败\n- 部分平台需手动处理验证码"}, {"id": "BV1uc9WBEEww", "title": "动态登录页面", "author": "蓝珂_lanke", "date": "2026-04-30", "duration_s": 41, "tags": "[前端开发, 动画效果, React]", "source_url": "https://www.bilibili.com/video/BV1uc9WBEEww", "one_liner": "跟随鼠标移动的动态动画登录页面，提供React和HTML两个版本。", "github_links": [], "core": "1. **鼠标跟随动画**：登录页面元素随鼠标移动产生动态效果\n2. **双版本**：React版和纯HTML版，适应不同技术栈", "scenarios": "- 前端登录页动画参考\n- React动画实现学习素材", "limits": "", "body": "# 动态登录页面：跟随鼠标的动画登录页\n\n**一句话**: 跟随鼠标移动的动态动画登录页面，提供React和HTML两个版本。\n\n## 核心内容\n\n1. **鼠标跟随动画**：登录页面元素随鼠标移动产生动态效果\n2. **双版本**：React版和纯HTML版，适应不同技术栈\n\n## 开源链接\n\n- （简介中未发现GitHub链接，需转录后搜索补充）\n\n## 适用场景\n\n- 前端登录页动画参考\n- React动画实现学习素材"}, {"id": "BV1uzJ56rEQ1", "title": "【开源AI助手】社区版v4.2发布 双龙虾接入 高自由度全能型助手 枫云AI", "author": "枫影剑wind", "date": "2026-06-13", "duration_s": 696, "tags": "[AI助手, 开源项目, 语音交互, 电脑操控, Agent]", "source_url": "https://www.bilibili.com/video/BV1uzJ56rEQ1", "one_liner": "开源全能型网页/桌面AI助手，支持双龙虾生态、语音控制电脑、全域声音感知和IM机器人接入。", "github_links": ["https://github.com/MewCo-AI/mewco_ai_assistant_comm"], "core": "1. **双龙虾接入**：原生API对接OpenClaw + MQTT对接QwenPaw，两种开源生态灵活选择\n2. **通用电脑自主操控**：语音指令控制打开软件、浏览网页、写作保存，解放双手\n3. **全域声音感知**：基于Zipformer，不仅听懂话语还能识别生活事件声音\n4. **音色设计TTS**：对接OmniVoice与VoxCPM2大模型\n5. **IM机器人接入**：支持三大主流渠道（QQ/微信等）机器人\n6. **模块化开源**：支持深度二次开发", "scenarios": "- 桌面AI助手部署（功能最全的开源方案之一）\n- 语音控制电脑操作\n- 智能家居语音操控\n- 参考对比Hana现有能力的扩展方向", "limits": "", "body": "# 枫云AI助手社区版v4.2\n\n**一句话**: 开源全能型网页/桌面AI助手，支持双龙虾生态、语音控制电脑、全域声音感知和IM机器人接入。\n\n## 核心内容\n\n1. **双龙虾接入**：原生API对接OpenClaw + MQTT对接QwenPaw，两种开源生态灵活选择\n2. **通用电脑自主操控**：语音指令控制打开软件、浏览网页、写作保存，解放双手\n3. **全域声音感知**：基于Zipformer，不仅听懂话语还能识别生活事件声音\n4. **音色设计TTS**：对接OmniVoice与VoxCPM2大模型\n5. **IM机器人接入**：支持三大主流渠道（QQ/微信等）机器人\n6. **模块化开源**：支持深度二次开发\n\n## 开源链接\n\n- https://github.com/MewCo-AI/mewco_ai_assistant_comm\n\n## 其他链接\n\n- 项目介绍：https://mewco-ai.github.io/2024/07/09/asstcomm/\n- 本地引擎：https://mewco-ai.github.io/2024/03/13/engine/\n\n## 适用场景\n\n- 桌面AI助手部署（功能最全的开源方案之一）\n- 语音控制电脑操作\n- 智能家居语音操控\n- 参考对比Hana现有能力的扩展方向"}, {"id": "BV1v1JV6mEyd", "title": "可爱晕！用小黑skill定制自己的配图skill！", "author": "Esther不二", "date": "2026-06-12", "duration_s": 125, "tags": "[Skill, 配图, AI绘图, 自定义]", "source_url": "https://www.bilibili.com/video/BV1v1JV6mEyd", "one_liner": "使用小黑Skill定制个性化的配图生成Skill。", "github_links": [], "core": "（简介为空，待转录完成后补充。推测：展示如何利用已有的Skill框架，定制专属的配图生成能力）", "scenarios": "- Skill定制和扩展的参考案例\n- AI配图工作流的学习素材", "limits": "", "body": "# 小黑Skill定制配图\n\n**一句话**: 使用小黑Skill定制个性化的配图生成Skill。\n\n## 核心内容\n\n（简介为空，待转录完成后补充。推测：展示如何利用已有的Skill框架，定制专属的配图生成能力）\n\n## 适用场景\n\n- Skill定制和扩展的参考案例\n- AI配图工作流的学习素材"}, {"id": "BV1ypEz6iEfV", "title": "开源第 3 天：我把 README、许可证和 demo 项目补齐了", "author": "AitalkCloud", "date": "2026-06-10", "duration_s": 87, "tags": "[音频/TTS, 开源项目, 架构设计, Provider模式]", "source_url": "https://www.bilibili.com/video/BV1ypEz6iEfV", "one_liner": "开源项目的TTS模块解耦实践——定义统一TTSProvider协议，支持多种本地语音引擎自由切换。", "github_links": [], "core": "1. **统一TTS接口**：定义`TTSProvider`协议，任何本地语音服务只需实现协议即可接入\n2. **默认离线**：未配置TTS时功能不受影响（仍可编辑和估算时长），默认不联网\n3. **支持的Provider类型**：\n   - `manual`：默认Provider，不偷偷联网\n   - `local-http`：接本地或自托管TTS服务（GPT-SoVITS / Fish Speech / Piper / ChatTTS等）\n4. **架构原则**：开源版默认安静——不联网、不绑定特定云厂商、不需要私有后端账号", "scenarios": "- 本地TTS方案选型参考\n- Provider/Adapter架构模式的学习案例\n- 与Hana的TTS模块设计对比", "limits": "", "body": "# TTS Provider解耦设计\n\n**一句话**: 开源项目的TTS模块解耦实践——定义统一TTSProvider协议，支持多种本地语音引擎自由切换。\n\n## 核心内容\n\n1. **统一TTS接口**：定义`TTSProvider`协议，任何本地语音服务只需实现协议即可接入\n2. **默认离线**：未配置TTS时功能不受影响（仍可编辑和估算时长），默认不联网\n3. **支持的Provider类型**：\n   - `manual`：默认Provider，不偷偷联网\n   - `local-http`：接本地或自托管TTS服务（GPT-SoVITS / Fish Speech / Piper / ChatTTS等）\n4. **架构原则**：开源版默认安静——不联网、不绑定特定云厂商、不需要私有后端账号\n\n## 开源链接\n\n- （视频标题为\"开源第3天\"，具体GitHub地址待转录后补充。推测搜索：AitalkCloud相关仓库）\n\n## 适用场景\n\n- 本地TTS方案选型参考\n- Provider/Adapter架构模式的学习案例\n- 与Hana的TTS模块设计对比"}, {"id": "BV1zLEQ6fEHT", "title": "剪辑必备 Topaz Video Pro1.6.2 视频增强 学习工具 永久激活", "author": "FoTo色和尚Prod", "date": "2026-06-11", "duration_s": 53, "tags": "[视频处理, 工具资源, 视频增强, AI工具]", "source_url": "https://www.bilibili.com/video/BV1zLEQ6fEHT", "one_liner": "视频增强工具Topaz Video Pro 1.6.2资源整合，含AI本地模型库、1000+调色预设、激活补丁。", "github_links": [], "core": "1. **Topaz Video Pro 1.6.2**：AI视频增强工具，支持Windows/Mac\n2. **AI本地模型库**（2026.05版）\n3. **1000+调色预设**：已分类LUT + 富士胶片模拟预设\n4. **附带资源**：剪映专业版、Premiere Pro 2026、Filmora等剪辑工具", "scenarios": "- 视频后期增强处理\n- AI超分辨率/去噪/补帧\n- 视频调色参考", "limits": "", "body": "# Topaz Video Pro 1.6.2 + 视频增强资源包\n\n**一句话**: 视频增强工具Topaz Video Pro 1.6.2资源整合，含AI本地模型库、1000+调色预设、激活补丁。\n\n## 核心内容\n\n1. **Topaz Video Pro 1.6.2**：AI视频增强工具，支持Windows/Mac\n2. **AI本地模型库**（2026.05版）\n3. **1000+调色预设**：已分类LUT + 富士胶片模拟预设\n4. **附带资源**：剪映专业版、Premiere Pro 2026、Filmora等剪辑工具\n\n## 备注\n\n- 此类资源分享视频非开源项目，主要是网盘资源链接\n- 简介中还包含OpenClaw龙虾AI资源合集、AI掘金黑客教程等附加资源\n- 资源存在随时下架风险，需及时转存\n\n## 适用场景\n\n- 视频后期增强处理\n- AI超分辨率/去噪/补帧\n- 视频调色参考"}];
+
+let activeTag = null;
+
+// 收集所有标签
+function getAllTags() {
+    const tagSet = new Set();
+    cardsData.forEach(c => {
+        try {
+            const tags = JSON.parse(c.tags.replace(/'/g, '"'));
+            tags.forEach(t => tagSet.add(t));
+        } catch(e) {}
+    });
+    return [...tagSet].sort();
+}
+
+function renderTagFilters() {
+    const container = document.getElementById('tagFilter');
+    const tags = getAllTags();
+    container.innerHTML = tags.map(t =>
+        `<span class="tag-chip" onclick="toggleTag('${t}', this)">${t}</span>`
+    ).join('');
+}
+
+function toggleTag(tag, el) {
+    if (activeTag === tag) {
+        activeTag = null;
+        el.classList.remove('active');
+    } else {
+        document.querySelectorAll('.tag-chip').forEach(c => c.classList.remove('active'));
+        activeTag = tag;
+        el.classList.add('active');
+    }
+    filterCards();
+}
+
+function filterCards() {
+    const query = document.getElementById('searchInput').value.toLowerCase();
+    const filtered = cardsData.filter(c => {
+        const matchSearch = !query ||
+            c.title.toLowerCase().includes(query) ||
+            c.author.toLowerCase().includes(query) ||
+            c.one_liner.toLowerCase().includes(query) ||
+            c.core.toLowerCase().includes(query);
+        const matchTag = !activeTag || c.tags.includes(activeTag);
+        return matchSearch && matchTag;
+    });
+    renderCards(filtered);
+}
+
+function renderCards(cards) {
+    const grid = document.getElementById('cardGrid');
+    if (cards.length === 0) {
+        grid.innerHTML = '<div class="empty-state">没有找到匹配的技能卡片</div>';
+        return;
+    }
+    grid.innerHTML = cards.map((c, i) => {
+        let tags = [];
+        try { tags = JSON.parse(c.tags.replace(/'/g, '"')); } catch(e) {}
+        const ghHtml = c.github_links.map(gh => {
+            const short = gh.replace('https://github.com/', '');
+            return `<a href="${gh}" target="_blank" onclick="event.stopPropagation()" title="${gh}">${short}</a>`;
+        }).join('');
+        const dur = c.duration_s ? `${Math.floor(c.duration_s/60)}′${c.duration_s%60}″` : '';
+        return `
+        <div class="card" onclick="toggleCard(this, ${i})" data-idx="${i}">
+            <div class="card-top">
+                <div class="card-title">${c.title}</div>
+                <div class="card-bvid">${c.id}</div>
+            </div>
+            <div class="card-meta">
+                <span>${c.author}</span>
+                <span>${c.date}</span>
+                ${dur ? `<span>${dur}</span>` : ''}
+            </div>
+            ${c.one_liner ? `<div class="card-one-liner">${c.one_liner}</div>` : ''}
+            ${tags.length ? `<div class="card-tags">${tags.map(t => `<span class="tag">${t}</span>`).join('')}</div>` : ''}
+            ${ghHtml ? `<div class="card-gh">${ghHtml}</div>` : ''}
+        </div>`;
+    }).join('');
+}
+
+function toggleCard(el, idx) {
+    if (el.classList.contains('expanded')) {
+        el.classList.remove('expanded');
+        el.innerHTML = el._collapsedHTML;
+        el.onclick = function() { toggleCard(el, idx); };
+        return;
+    }
+    const c = cardsData.find(cd => cd.id === el.querySelector('.card-bvid').textContent.trim());
+    if (!c) return;
+    el._collapsedHTML = el.innerHTML;
+    
+    const tags = (() => { try { return JSON.parse(c.tags.replace(/'/g, '"')); } catch(e) { return []; } })();
+    const ghHtml = c.github_links.map(gh =>
+        `<li><a href="${gh}" target="_blank">${gh}</a></li>`
+    ).join('');
+    const coreHtml = c.core ?
+        `<div class="detail-section"><h3>核心内容</h3><ul>${c.core.split('\n').filter(l => l.trim()).map(l => `<li>${l.replace(/^\d+\.\s*/, '').replace(/^\*\*/, '').replace(/\*\*$/, '').replace(/^\-\s*/, '')}</li>`).join('')}</ul></div>` : '';
+    const scenarioHtml = c.scenarios ?
+        `<div class="detail-section"><h3>适用场景</h3><ul>${c.scenarios.split('\n').filter(l => l.trim()).map(l => `<li>${l.replace(/^\-\s*/, '')}</li>`).join('')}</ul></div>` : '';
+    const limitHtml = c.limits ?
+        `<div class="detail-section"><h3>关键限制</h3><ul>${c.limits.split('\n').filter(l => l.trim()).map(l => `<li>${l.replace(/^\-\s*/, '')}</li>`).join('')}</ul></div>` : '';
+    
+    let sourceLink = '';
+    if (c.source_url) {
+        sourceLink = `<a href="${c.source_url}" target="_blank" style="font-size:.85rem;display:inline-block;margin-top:4px;">在B站查看 →</a>`;
+    }
+    
+    el.classList.add('expanded');
+    el.innerHTML = `
+        <div class="card-top">
+            <div class="card-title">${c.title}</div>
+            <button class="close-btn" onclick="event.stopPropagation(); collapseCard(this.parentElement.parentElement, '${c.id}')">收起</button>
+        </div>
+        <div class="card-meta">
+            <span>${c.author}</span>
+            <span>${c.date}</span>
+            <span>${Math.floor(c.duration_s/60)}′${c.duration_s%60}″</span>
+            <span>${c.id}</span>
+        </div>
+        ${c.one_liner ? `<div class="card-one-liner" style="-webkit-line-clamp:unset;">${c.one_liner}</div>` : ''}
+        ${tags.length ? `<div class="card-tags">${tags.map(t => `<span class="tag">${t}</span>`).join('')}</div>` : ''}
+        ${sourceLink}
+        ${coreHtml}
+        ${ghHtml ? `<div class="detail-section"><h3>开源链接</h3><ul>${ghHtml}</ul></div>` : ''}
+        ${scenarioHtml}
+        ${limitHtml}
+    `;
+    el.onclick = null;
+}
+
+function collapseCard(el, id) {
+    el.classList.remove('expanded');
+    el.innerHTML = el._collapsedHTML;
+    el.onclick = function() { toggleCard(el, parseInt(el.dataset.idx)); };
+}
+
+// Init
+renderTagFilters();
+renderCards(cardsData);
+</script>
+
+</body>
+</html>

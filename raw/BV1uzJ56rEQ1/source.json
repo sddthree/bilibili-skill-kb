@@ -1,0 +1,11 @@
+{
+  "title": "【开源AI助手】社区版v4.2发布 双龙虾接入 高自由度全能型助手 枫云AI【B站AI创造公开赛】",
+  "bvid": "BV1uzJ56rEQ1",
+  "aid": 116737278219711,
+  "author": "枫影剑wind",
+  "duration": 696,
+  "description": "开源全能型网页/桌面AI助手迎来社区版v4.2更新~由MewCo-AI团队精心打造。本次更新迎来项目焕新转型，支持对接OpenClaw与国产开源QwenPaw“双龙虾”接口，新增通用电脑自主操控、全域声音感知、IM机器人接入等高自由度功能，并对接OmniVoice与VoxCPM2支持语音设计的TTS，让您轻松打造全能型AI助手。\n· 焕新转型：“枫云AI虚拟伙伴”正式焕新为“枫云AI助手社区版”，聚焦高自由度全能助手体验。\n· 双龙虾接入：原生API对接OpenClaw，MQTT对接QwenPaw，双开源生态灵活选择。\n· 全域声音感知：基于Zipformer，不仅听懂话语，更能识别生活事件声音。\n· 通用电脑自主操控：支持语音指令控制电脑打开软件、浏览网页、写作保存，解放双手。\n· 多智能体助手：涵盖辅助工作、联网聊天、智能家居、系统操作等全场景语音操控。\n· 支持音色设计的TTS：对接OmniVoice与VoxCPM2大模型。\n· IM机器人接入：支持接入三大主流渠道机器人，随时随地使用。\n· 丰富的自定义设置：开源、模块化，支持深度二次开发。\n项目开源免费，特别鸣谢视频结尾所列优秀开源项目。\n一键整合包：https://pan.baidu.com/s/1BhkWNMuqizxGAi36MR7_qg?pwd=maia\n项目介绍：https://mewco-ai.github.io/2024/07/09/asstcomm/\n本地端侧AI引擎插件：https://mewco-ai.github.io/2024/03/13/engine/\n开源地址：https://github.com/MewCo-AI/mewco_ai_assistant_comm",
+  "publish_date": 1781402400,
+  "tags": "",
+  "url": "https://www.bilibili.com/video/BV1uzJ56rEQ1"
+}

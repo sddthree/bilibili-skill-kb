@@ -1,0 +1,39 @@
+# 技能点（学习实验区，不上传）
+技能点/
+
+# 敏感文件
+bilibili_cookies.txt
+bilibili_cookies.txt.bak
+*.bak
+
+# API Key 配置文件
+.env
+*.env
+
+# 下载的音频和视频（体积大）
+raw/**/*.mp3
+raw/**/*.m4a
+raw/**/*.mp4
+
+# Whisper模型缓存
+*.pt
+
+# 临时文件和产物
+output/
+__pycache__/
+*.pyc
+node_modules/
+.bun/
+uv.lock
+
+# IDE
+.vscode/
+.idea/
+*.swp
+
+# OS
+.DS_Store
+Thumbs.db
+
+# 备份
+$null
